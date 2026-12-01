@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberfall Isle — Survive 7 Days</title>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">
+{"imports": {
+  "three": "./vendor/three.module.min.js",
+  "three/addons/": "./vendor/addons/"
+}}
+</script>
+</head>
+<body>
+<canvas id="game-canvas" width="1280" height="720"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="vitals">
+    <div class="vital"><span class="vlabel">HEALTH</span><div class="bar"><div id="bar-health" class="fill health"></div></div><span id="num-health" class="vnum">100</span></div>
+    <div class="vital"><span class="vlabel">HUNGER</span><div class="bar"><div id="bar-hunger" class="fill hunger"></div></div><span id="num-hunger" class="vnum">100</span></div>
+    <div class="vital"><span class="vlabel">THIRST</span><div class="bar"><div id="bar-thirst" class="fill thirst"></div></div><span id="num-thirst" class="vnum">100</span></div>
+    <div class="vital"><span class="vlabel">STAMINA</span><div class="bar"><div id="bar-stamina" class="fill stamina"></div></div><span id="num-stamina" class="vnum">100</span></div>
+  </div>
+
+  <div id="top-center">
+    <div id="clock">DAY 1 · 06:00 · DAY</div>
+    <div id="weather">WEATHER: CLEAR</div>
+    <div id="mission-list"></div>
+  </div>
+
+  <div id="top-right">
+    <div id="xp-line">LV 1 · 0 XP · WOLVES 3/3</div>
+    <canvas id="minimap" width="150" height="150"></canvas>
+    <div id="map-caption">ISLE MAP — ▲ YOU · ● WOLF · ◆ BEACON</div>
+  </div>
+
+  <div id="inventory">
+    <div class="inv-title">PACK [I]</div>
+    <div class="slot">🪵 WOOD <b id="inv-wood">0</b></div>
+    <div class="slot">🪨 STONE <b id="inv-stone">0</b></div>
+    <div class="slot">🫐 BERRIES <b id="inv-berries">0</b></div>
+    <div class="slot">🌾 FIBER <b id="inv-fiber">0</b></div>
+    <div class="slot">🪓 AXE <b id="inv-axe">0</b></div>
+    <div class="slot">🔥 TORCH <b id="inv-torch">0</b></div>
+    <div id="inv-detail">Axe doubles wood · Q eats a berry · E drinks at the pond · C opens crafting</div>
+  </div>
+
+  <div id="crafting-panel">
+    <div class="inv-title">CRAFT &amp; BUILD [C]</div>
+    <div class="slot">[1] Stone Axe — 3 wood, 2 stone</div>
+    <div class="slot">[2] Campfire — 5 wood, 3 stone</div>
+    <div class="slot">[3] Shelter — 8 wood, 4 fiber</div>
+    <div class="slot">[4] Torch — 2 wood, 1 fiber</div>
+    <div class="slot">[5] Signal Beacon — 6 wood, 4 stone (ridge)</div>
+  </div>
+
+  <div id="radio-line"></div>
+  <div id="flash"></div>
+  <div id="prompt"></div>
+  <div id="controls-hint">WASD move · SHIFT sprint · E gather/drink · SPACE/CLICK axe · Q eat · 1–5 craft · F beacon · P pause · M mute</div>
+</div>
+
+<div id="overlay"></div>
+<div id="err" class="hidden"></div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
